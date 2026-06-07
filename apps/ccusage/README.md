@@ -80,6 +80,7 @@ bunx ccusage daily    # All detected sources by day
 bunx ccusage weekly   # All detected sources by week
 bunx ccusage monthly  # All detected sources by month
 bunx ccusage session  # All detected sources by session
+bunx ccusage raw --json  # Normalized raw usage entries
 bunx ccusage blocks   # Claude Code 5-hour billing windows
 bunx ccusage statusline  # Claude Code status line for hooks (Beta)
 
@@ -124,6 +125,7 @@ bunx ccusage monthly --compact  # Compact monthly report
 - 📊 **Daily Report**: View token usage and costs aggregated by date
 - 📅 **Monthly Report**: View token usage and costs aggregated by month
 - 💬 **Session Report**: View usage grouped by conversation sessions
+- 🧾 **Raw Entries**: Export normalized per-entry usage data with numeric timestamps for local integrations
 - 🤖 **Unified CLI Reports**: View Claude Code, Codex, OpenCode, Amp, Droid, Codebuff, Hermes Agent, pi-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, and Gemini CLI usage from one CLI
 - ⏰ **5-Hour Blocks Report**: Track usage within Claude's billing windows with active block monitoring
 - 🚀 **Statusline Integration**: Compact usage display for Claude Code status bar hooks (Beta)

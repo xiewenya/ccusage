@@ -55,6 +55,7 @@ pub(crate) struct RootCommandsConfig {
     pub(crate) weekly: Option<WeeklyOptions>,
     pub(crate) monthly: Option<SharedOptions>,
     pub(crate) session: Option<SharedOptions>,
+    pub(crate) raw: Option<SharedOptions>,
     pub(crate) blocks: Option<BlocksOptions>,
     pub(crate) statusline: Option<StatuslineOptions>,
 }
@@ -952,6 +953,7 @@ mod tests {
             &["commands", "weekly"],
             &with_keys(&shared, &["startOfWeek"]),
         );
+        assert_schema_properties(&schema, &["commands", "raw"], &shared);
         assert_schema_properties(
             &schema,
             &["commands", "blocks"],
@@ -1069,6 +1071,10 @@ mod tests {
                 },
                 "weekly": {
                     "startOfWeek": "monday"
+                },
+                "raw": {
+                    "json": true,
+                    "since": "20260101"
                 }
             },
             "claude": {

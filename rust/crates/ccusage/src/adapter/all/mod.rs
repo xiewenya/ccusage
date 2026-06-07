@@ -4,6 +4,8 @@ mod types;
 
 use crate::{cli::AgentCommandArgs, print_json_or_jq, wants_json, Result};
 
+pub(crate) use loader::load_raw_entries;
+
 pub(crate) fn run(args: AgentCommandArgs) -> Result<()> {
     let kind = args.kind;
     let shared = args.shared;

@@ -275,6 +275,52 @@ expression: cases
     }
   },
   {
+    "case": "raw entries",
+    "cli": {
+      "command": {
+        "type": "raw",
+        "shared": {
+          "breakdown": false,
+          "color": false,
+          "compact": false,
+          "config": null,
+          "debug": false,
+          "debugSamples": 5,
+          "jq": null,
+          "json": true,
+          "mode": "Auto",
+          "noColor": false,
+          "noOffline": false,
+          "offline": true,
+          "order": "Asc",
+          "since": "20260102",
+          "singleThread": false,
+          "timezone": "Asia/Tokyo",
+          "until": "20260110"
+        }
+      },
+      "shared": {
+        "breakdown": false,
+        "color": false,
+        "compact": false,
+        "config": null,
+        "debug": false,
+        "debugSamples": 5,
+        "jq": null,
+        "json": true,
+        "mode": "Auto",
+        "noColor": false,
+        "noOffline": false,
+        "offline": true,
+        "order": "Asc",
+        "since": "20260102",
+        "singleThread": false,
+        "timezone": "Asia/Tokyo",
+        "until": "20260110"
+      }
+    }
+  },
+  {
     "case": "pi session path",
     "cli": {
       "command": {

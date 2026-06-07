@@ -113,6 +113,7 @@ fn parse_command(
         "monthly" => parse_all_command(parser, shared, AgentReportKind::Monthly, config),
         "weekly" => parse_all_command(parser, shared, AgentReportKind::Weekly, config),
         "session" => parse_top_level_session_command(parser, shared, config),
+        "raw" => parse_raw_command(parser, shared),
         "blocks" => {
             let mut args = BlocksArgs {
                 shared,
@@ -266,6 +267,17 @@ fn parse_command(
         "openclaw" => parse_openclaw_command(parser, shared, config),
         _ => Err(format!("Unknown command '{command}'")),
     }
+}
+
+fn parse_raw_command(parser: &mut ArgParser, mut shared: SharedArgs) -> Result<Command, String> {
+    while parser.peek().is_some() {
+        if matches!(parser.peek(), Some("--all")) {
+            parser.next();
+            continue;
+        }
+        parse_shared_arg(parser, &mut shared)?;
+    }
+    Ok(Command::Raw(shared))
 }
 
 fn parse_all_command(
@@ -613,6 +625,7 @@ fn is_command(arg: &str) -> bool {
             | "monthly"
             | "weekly"
             | "session"
+            | "raw"
             | "blocks"
             | "statusline"
             | "claude"

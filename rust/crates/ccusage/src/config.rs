@@ -254,7 +254,7 @@ fn is_agent_command(command: &str) -> bool {
 fn is_report_command(command: &str) -> bool {
     matches!(
         command,
-        "daily" | "monthly" | "weekly" | "session" | "blocks" | "statusline"
+        "daily" | "monthly" | "weekly" | "session" | "raw" | "blocks" | "statusline"
     )
 }
 

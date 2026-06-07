@@ -11,6 +11,7 @@ pub enum Command {
     Monthly(SharedArgs),
     Weekly(WeeklyArgs),
     Session(SessionArgs),
+    Raw(SharedArgs),
     Blocks(BlocksArgs),
     Statusline(StatuslineArgs),
     Codex(AgentCommandArgs),

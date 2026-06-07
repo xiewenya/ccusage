@@ -18,6 +18,53 @@ use super::{
     types::{AgentLoadSpec, AgentRows, AllAccumulator, AllLoadResult, AllRow, LoadedAgentRows},
 };
 
+pub(crate) fn load_raw_entries(
+    shared: &SharedArgs,
+) -> Result<Vec<(&'static str, Vec<LoadedEntry>)>> {
+    let pricing = PricingMap::load(shared.offline, crate::log_level() != Some(0));
+    let mut rows = Vec::new();
+    push_raw_entries(&mut rows, "claude", claude::load_entries(shared, None)?);
+    push_raw_entries(
+        &mut rows,
+        "opencode",
+        opencode::loader::load_entries(shared)?,
+    );
+    push_raw_entries(&mut rows, "amp", amp::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "droid", droid::load_entries(shared, &pricing)?);
+    push_raw_entries(
+        &mut rows,
+        "codebuff",
+        codebuff::load_entries(shared, &pricing)?,
+    );
+    push_raw_entries(&mut rows, "hermes", hermes::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "pi", pi::load_entries(shared, None)?);
+    push_raw_entries(&mut rows, "goose", goose::load_entries(shared, &pricing)?);
+    push_raw_entries(
+        &mut rows,
+        "openclaw",
+        openclaw::load_entries(shared, None)?,
+    );
+    push_raw_entries(&mut rows, "kilo", kilo::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "copilot", copilot::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "gemini", gemini::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "kimi", kimi::load_entries(shared, &pricing)?);
+    push_raw_entries(&mut rows, "qwen", qwen::load_entries(shared)?);
+    for (_, entries) in &mut rows {
+        filter_loaded_entries_by_date(entries, shared);
+    }
+    Ok(rows)
+}
+
+fn push_raw_entries(
+    rows: &mut Vec<(&'static str, Vec<LoadedEntry>)>,
+    agent: &'static str,
+    entries: Vec<LoadedEntry>,
+) {
+    if !entries.is_empty() {
+        rows.push((agent, entries));
+    }
+}
+
 pub(super) fn load_rows(kind: AgentReportKind, shared: &SharedArgs) -> Result<AllLoadResult> {
     let mut progress = crate::progress::UsageLoadProgress::new(
         crate::log_level() != Some(0)

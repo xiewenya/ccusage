@@ -15,6 +15,7 @@ mod output;
 mod pricing;
 mod progress;
 mod project_names;
+mod raw;
 mod summary;
 mod types;
 mod utils;
@@ -128,6 +129,7 @@ fn main() -> Result<()> {
         Some(Command::Monthly(shared)) => commands::run_bucket(shared, BucketKind::Monthly),
         Some(Command::Weekly(args)) => commands::run_weekly(args),
         Some(Command::Session(args)) => commands::run_session(args),
+        Some(Command::Raw(shared)) => commands::run_raw(shared),
         Some(Command::Blocks(args)) => commands::run_blocks(args),
         Some(Command::Statusline(args)) => commands::run_statusline(args),
         Some(Command::Codex(args)) => adapter::codex::run(args),

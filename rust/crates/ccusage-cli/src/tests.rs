@@ -166,6 +166,10 @@ fn command_snapshot(command: Option<Command>) -> Value {
             "shared": shared_snapshot(&args.shared),
             "id": args.id,
         }),
+        Some(Command::Raw(shared)) => json!({
+            "type": "raw",
+            "shared": shared_snapshot(&shared),
+        }),
         Some(Command::Blocks(args)) => json!({
             "type": "blocks",
             "shared": shared_snapshot(&args.shared),
@@ -463,6 +467,10 @@ fn snapshots_root_and_contextual_help_text() {
         ])
     );
     insta::assert_snapshot!(
+        "raw_help",
+        help_text_for_args(&["ccusage".to_string(), "raw".to_string()])
+    );
+    insta::assert_snapshot!(
         "statusline_help",
         help_text_for_args(&["ccusage".to_string(), "statusline".to_string()])
     );
@@ -539,6 +547,20 @@ fn snapshots_representative_cli_parse_shapes() {
         json!({
             "case": "opencode weekly",
             "cli": cli_snapshot(parse(&["ccusage", "opencode", "weekly", "--json"])),
+        }),
+        json!({
+            "case": "raw entries",
+            "cli": cli_snapshot(parse(&[
+                "ccusage",
+                "raw",
+                "--json",
+                "--since",
+                "2026-01-02",
+                "--until=20260110",
+                "--offline",
+                "--timezone",
+                "Asia/Tokyo",
+            ])),
         }),
         json!({
             "case": "pi session path",

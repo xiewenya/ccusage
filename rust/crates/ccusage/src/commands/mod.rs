@@ -213,6 +213,31 @@ pub(crate) fn run_session(args: SessionArgs) -> Result<()> {
     Ok(())
 }
 
+pub(crate) fn run_raw(shared: SharedArgs) -> Result<()> {
+    let mut entries = Vec::new();
+    for (agent, agent_entries) in crate::adapter::all::load_raw_entries(&shared)? {
+        entries.extend(
+            agent_entries
+                .iter()
+                .map(|entry| crate::raw::loaded_entry_to_raw(agent, entry)),
+        );
+    }
+
+    let mut codex_events = crate::adapter::codex::load_codex_events(&shared)?;
+    crate::adapter::codex::filter_events_by_date(&mut codex_events, &shared)?;
+    entries.extend(
+        codex_events
+            .iter()
+            .filter_map(crate::raw::codex_event_to_raw),
+    );
+    entries.sort_by_key(|entry| entry.timestamp);
+
+    print_json_or_jq(
+        crate::raw::raw_report_json(entries),
+        shared.jq.as_deref(),
+    )
+}
+
 fn run_session_id(id: &str, shared: &SharedArgs) -> Result<()> {
     let entries = load_entries(shared, None)?;
     let mut session_entries = entries

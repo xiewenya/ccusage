@@ -28,6 +28,10 @@
 				"description": "Show all detected coding (agent) CLI usage grouped by session"
 			},
 			{
+				"name": "raw",
+				"description": "Show normalized raw usage entries from all detected coding (agent) CLIs"
+			},
+			{
 				"name": "blocks",
 				"description": "Show usage report grouped by session billing blocks"
 			},
@@ -121,6 +125,12 @@
 			"description": "Show all detected coding (agent) CLI usage grouped by session",
 			"usage": "ccusage session <OPTIONS>",
 			"options": "all_agent_session_options"
+		},
+		{
+			"path": ["raw"],
+			"description": "Show normalized raw usage entries from all detected coding (agent) CLIs",
+			"usage": "ccusage raw <OPTIONS>",
+			"options": "all_agent_options"
 		},
 		{
 			"path": ["blocks"],
